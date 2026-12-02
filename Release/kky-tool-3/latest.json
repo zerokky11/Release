@@ -1,12 +1,12 @@
 {
-  "version": "3.1.37",
-  "url": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.37.exe?rev=20261125-6bdd6b3f4c73",
-  "publishedAt": "2026-11-25",
-  "notes": "RVT 파일 경계 검토에서 열린 끝점에 더해 End Dummy에 실제로 연결된 끝점을 검토할 수 있습니다. 기본값은 꺼짐입니다.",
-  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.37.exe?rev=20261125-6bdd6b3f4c73",
-  "sha256": "6BDD6B3F4C73D45A0C7A10ECD52E2227FB5DF6A30A437B2E02E6E625021B9B40",
-  "updateZipSha256": "7B006F62485B0BAEB980DBA6247130976C3CF5865DBE7C3A125D89F40B891081",
-  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.37.zip",
+  "version": "3.1.38",
+  "url": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.38.exe?rev=20261202-3d2ffa060ade",
+  "publishedAt": "2026-12-02",
+  "notes": "NWC Exporter plus의 단독·예약 실행에도 기존 접근 정책이 적용됩니다. Windows에서 KKY Tool을 제거할 때 제품 설정과 캐시를 함께 정리합니다.",
+  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.38.exe?rev=20261202-3d2ffa060ade",
+  "sha256": "3D2FFA060ADEF18FC78928A1DF29E4E0FEB64A880A75DD0E1E16401BA77243E6",
+  "updateZipSha256": "F242614E66D5D0D27CB61902E4EBC935E5297A3E444F782BD68253327577F935",
+  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.38.zip",
   "supportedRevit": [
     2019,
     2021,
@@ -16,7 +16,7 @@
   ],
   "channel": "3.x",
   "majorVersion": 3,
-  "payloadVersion": "3.1.37",
+  "payloadVersion": "3.1.38",
   "recovery": false,
-  "revision": "boundary-end-dummy-endpoints"
+  "revision": "companion-access-uninstall"
 }

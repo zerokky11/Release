@@ -59,7 +59,7 @@
               <div>
                 <span class="eyebrow">KKY Tool</span>
                 <h2>사용자 접근 정책</h2>
-                <p><code>kky-tool/user-access.json</code>에 저장되는 외부 사용자 제한 설정입니다.</p>
+                <p>Revit에서는 Autodesk/Revit 프로필 이름을 확인합니다. Revit에 연결하지 않고 NWC Exporter를 실행하거나 예약 추출을 할 때는 실행한 Windows 계정 이름을 확인합니다.</p>
               </div>
               <span class="admin-file-badge">user-access.json</span>
             </div>
@@ -70,12 +70,12 @@
             </label>
             <div class="form-grid admin-form-grid">
               <div class="field">
-                <label for="keywords">허용 Autodesk/Revit 프로필 키워드</label>
+                <label for="keywords">허용 사용자 이름 키워드</label>
                 <textarea id="keywords" spellcheck="false" placeholder="KCIM"></textarea>
                 <p class="field-help">한 줄에 하나씩 입력합니다. 예: KCIM</p>
               </div>
               <div class="field">
-                <label for="blockedKeywords">차단 Autodesk/Revit 프로필 키워드</label>
+                <label for="blockedKeywords">차단 사용자 이름 키워드</label>
                 <textarea id="blockedKeywords" spellcheck="false" placeholder="외부업체&#10;테스트 계정"></textarea>
                 <p class="field-help">대소문자를 구분하지 않고 이름 일부가 일치하면 차단합니다. 허용 목록보다 먼저 적용됩니다.</p>
               </div>
@@ -260,7 +260,7 @@
             <div>
               <span class="eyebrow">Usage audit</span>
               <h2>프로그램 실행 기록</h2>
-              <p>KKY Tool, Family Browser, NWC Exporter plus의 실행 시각과 사용자, 버전, 작업 종류를 확인합니다.</p>
+              <p>프로그램이나 보조도구를 선택하면 실행한 사용자와 시각, 버전, 접근 결과를 확인할 수 있습니다.</p>
             </div>
             <div class="actions">
               <button class="button primary" id="reloadUsage" type="button">기록 새로고침</button>
@@ -276,14 +276,16 @@
 
           <div class="form-grid admin-usage-filters">
             <div class="field">
-              <label for="usageSearch">사용자 또는 버전 검색</label>
-              <input id="usageSearch" type="search" placeholder="Autodesk/Revit 프로필, 애드인 버전, Revit 버전">
+              <label for="usageSearch">실행 기록 검색</label>
+              <input id="usageSearch" type="search" placeholder="프로필 이름, 버전, 프로그램 또는 작업">
             </div>
             <div class="field">
               <label for="usageProduct">프로그램</label>
               <select id="usageProduct">
                 <option value="">전체</option>
-                <option value="kky-tool">KKY Tool</option>
+                <option value="kky-tool">KKY Tool 전체</option>
+                <option value="kky-tool/link_manager_open">링크 매니저</option>
+                <option value="kky-tool/boundary_review_open">파일 경계 연속성 검토</option>
                 <option value="family-browser">Family Browser</option>
                 <option value="nwc-exporter-plus">NWC Exporter plus</option>
               </select>
@@ -305,7 +307,7 @@
                   <th>실행 시각</th>
                   <th>프로그램</th>
                   <th>작업</th>
-                  <th>Autodesk/Revit 프로필</th>
+                  <th>사용자</th>
                   <th>애드인</th>
                   <th>Revit</th>
                   <th>결과</th>
@@ -1085,11 +1087,22 @@
       return value || "-";
     }
 
-    function usageEventLabel(value) {
-      if (value === "tool_open") return "프로그램 실행";
+    function usageProfileSource(value) {
+      if (value === "autodesk-revit") return "Autodesk/Revit";
+      if (value === "windows-fallback") return "Windows";
+      return "";
+    }
+
+    function usageEventLabel(value, allowed) {
+      const action = allowed === false ? "실행 시도" : "실행";
+      if (value === "tool_open") return "프로그램 " + action;
+      if (value === "link_manager_open") return "링크 매니저 " + action;
+      if (value === "boundary_review_open") return "파일 경계 연속성 검토 " + action;
+      if (value === "current_document_open") return "현재 문서 NWC 추출 " + action;
       const match = /^(active|file|scheduled)_export_(started|succeeded|empty|partial|failed|cancelled)$/.exec(value || "");
       if (!match) return value || "-";
       const kind = { active: "활성 문서", file: "파일 추출", scheduled: "예약 추출" }[match[1]];
+      if (match[2] === "started" && allowed === false) return kind + " · 실행 시도";
       const outcome = { started: "시작", succeeded: "완료", empty: "객체 없음", partial: "일부 완료", failed: "실패", cancelled: "중지" }[match[2]];
       return kind + " · " + outcome;
     }
@@ -1099,11 +1112,11 @@
       const product = $("usageProduct").value;
       const access = $("usageAccess").value;
       return usageEvents.filter((item) => {
-        if (product && item.product !== product) return false;
+        if (product && product !== item.product && product !== item.product + "/" + item.eventName) return false;
         if (access === "allowed" && item.accessAllowed !== true) return false;
         if (access === "blocked" && item.accessAllowed !== false) return false;
         if (!query) return true;
-        const haystack = [item.profileName, item.addinVersion, item.revitVersion, item.product, usageEventLabel(item.eventName)]
+        const haystack = [item.profileName, item.addinVersion, item.revitVersion, item.product, usageProductLabel(item.product), usageEventLabel(item.eventName, item.accessAllowed)]
           .map((value) => String(value || "").toLowerCase())
           .join(" ");
         return haystack.includes(query);
@@ -1129,8 +1142,8 @@
           const values = [
             formatUsageTime(item.receivedAtUtc),
             usageProductLabel(item.product),
-            usageEventLabel(item.eventName),
-            item.profileName || "확인되지 않음",
+            usageEventLabel(item.eventName, item.accessAllowed),
+            [item.profileName || "확인되지 않음", usageProfileSource(item.profileSource)].filter(Boolean).join(" · "),
             item.addinVersion ? "v" + item.addinVersion : "-",
             item.revitVersion || "-"
           ];
@@ -1189,15 +1202,16 @@
         return;
       }
 
-      const rows = [["실행 시각", "프로그램", "작업", "Autodesk/Revit 프로필", "애드인 버전", "Revit 버전", "접근 결과"]];
+      const rows = [["실행 시각", "프로그램", "작업", "사용자", "애드인 버전", "Revit 버전", "접근 결과", "이름 기준"]];
       items.forEach((item) => rows.push([
         formatUsageTime(item.receivedAtUtc),
         usageProductLabel(item.product),
-        usageEventLabel(item.eventName),
+        usageEventLabel(item.eventName, item.accessAllowed),
         item.profileName || "",
         item.addinVersion || "",
         item.revitVersion || "",
-        item.accessAllowed ? "허용" : "차단"
+        item.accessAllowed ? "허용" : "차단",
+        usageProfileSource(item.profileSource)
       ]));
 
       const csv = "\ufeff" + rows.map((row) => row.map(csvValue).join(",")).join("\r\n") + "\r\n";
