@@ -1,5 +1,23 @@
 [
 {
+  "version": "3.1.39",
+  "payloadVersion": "3.1.39",
+  "recovery": false,
+  "revision": "link-manager-workbook",
+  "releaseType": "version-release",
+  "publishedAt": "2026-12-04",
+  "title": "버전 3.1.39 · 링크 매니저 Excel 등록 방식 개선",
+  "notes": [
+    "대상이나 링크 RVT 경로를 바꿔도 등록 파일 시트를 따로 고칠 필요가 없습니다. 주시트에서 더 이상 사용하지 않는 이전 등록 경로와 파일별 웍셋 설정은 남지 않습니다.",
+    "작성한 대상·링크 조합과 순서, 행별 배치 방식·웍셋·경로 유형·고정 설정을 유지합니다. 여러 행을 모든 가능한 조합으로 확장하지 않습니다.",
+    "기존 링크 변경(UPDATE)과 삭제(DELETE) 행의 경로는 신규 링크 추가 목록에 넣지 않습니다. 대상만 등록한 행, 건너뛴 행과 행별 오류는 각각 구분합니다."
+  ],
+  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.39.zip",
+  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.39.exe?rev=20261204-483c61165983",
+  "sha256": "483C61165983EDC6D32E655CD501903E14404FA69C929FBD228A3AFCDDBAD440",
+  "updateZipSha256": "31C5159C6C5638D1D67D3EF45240E55FBC0F21C30ECA2B2780484B8B2E6B8668"
+},
+{
   "version": "3.1.38",
   "payloadVersion": "3.1.38",
   "recovery": false,

@@ -1,12 +1,12 @@
 {
-  "version": "3.1.38",
-  "url": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.38.exe?rev=20261202-3d2ffa060ade",
-  "publishedAt": "2026-12-02",
-  "notes": "NWC Exporter plus의 단독·예약 실행에도 기존 접근 정책이 적용됩니다. Windows에서 KKY Tool을 제거할 때 제품 설정과 캐시를 함께 정리합니다.",
-  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.38.exe?rev=20261202-3d2ffa060ade",
-  "sha256": "3D2FFA060ADEF18FC78928A1DF29E4E0FEB64A880A75DD0E1E16401BA77243E6",
-  "updateZipSha256": "F242614E66D5D0D27CB61902E4EBC935E5297A3E444F782BD68253327577F935",
-  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.38.zip",
+  "version": "3.1.39",
+  "url": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.39.exe?rev=20261204-483c61165983",
+  "publishedAt": "2026-12-04",
+  "notes": "여러 RVT의 링크 작업을 수정할 때 이제 Excel의 링크 매니저 시트만 편집하면 됩니다. 다시 불러오면 대상과 링크 목록이 해당 행에 맞춰 갱신됩니다.",
+  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.39.exe?rev=20261204-483c61165983",
+  "sha256": "483C61165983EDC6D32E655CD501903E14404FA69C929FBD228A3AFCDDBAD440",
+  "updateZipSha256": "31C5159C6C5638D1D67D3EF45240E55FBC0F21C30ECA2B2780484B8B2E6B8668",
+  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.39.zip",
   "supportedRevit": [
     2019,
     2021,
@@ -16,7 +16,7 @@
   ],
   "channel": "3.x",
   "majorVersion": 3,
-  "payloadVersion": "3.1.38",
+  "payloadVersion": "3.1.39",
   "recovery": false,
-  "revision": "companion-access-uninstall"
+  "revision": "link-manager-workbook"
 }
