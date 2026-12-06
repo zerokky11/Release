@@ -1,0 +1,13 @@
+name = "kky-archive-downloads"
+main = "src/archive-downloads.js"
+compatibility_date = "2026-05-18"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "update.zerokky.com/KKY_Tool_Revit*", zone_name = "zerokky.com" },
+  { pattern = "update.zerokky.com/official/KKY_Tool_Revit*", zone_name = "zerokky.com" },
+  { pattern = "update.zerokky.com/test/KKY_Tool_Revit*", zone_name = "zerokky.com" },
+  { pattern = "update.zerokky.com/Release/kky-tool-3/KKY_Tool_Revit_3*", zone_name = "zerokky.com" },
+  { pattern = "update.zerokky.com/Release/kky-tool-3/official/familyoptional/KKY_Tool_Revit_3*", zone_name = "zerokky.com" }
+]

@@ -1,0 +1,43 @@
+name: Lightweight Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.exe
+            !*.zip
+            /Release/family-browser/**
+      - name: Stage site and verify existing download URLs
+        run: node .github/scripts/stage-pages.mjs "$RUNNER_TEMP/kky-pages" --live
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/kky-pages
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy static site
+        id: deployment
+        uses: actions/deploy-pages@v4
