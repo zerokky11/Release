@@ -12,7 +12,7 @@ test('preserves only historical KKY path families',()=>{
 test('HEAD stays binary and forwards no user credentials or unrelated query',async()=>{
   let seen=false;
   const r=await archive(new Request(origin+legacy+'?rev=abc&unrelated=yes',{method:'HEAD',headers:{Authorization:'test',Cookie:'test=1'}}),(url,init)=>{
-    seen=true; assert.equal(url.hostname,'raw.githubusercontent.com');assert.equal(decodeURIComponent(url.pathname),'/zerokky11/Release/main'+legacy);
+    seen=true; assert.equal(init.redirect,'manual');assert.equal(url.hostname,'raw.githubusercontent.com');assert.equal(decodeURIComponent(url.pathname),'/zerokky11/Release/main'+legacy);
     assert.equal(url.search,'?rev=abc');assert.equal(init.method,'HEAD');assert.equal(init.headers.has('Authorization')||init.headers.has('Cookie'),false);
     return new Response(null,{headers:{'Content-Type':'application/octet-stream','Content-Length':'200'}});
   });
@@ -28,6 +28,8 @@ test('returns errors without serving HTML as an installer',async()=>{
   const call=(r,response)=>archive(new Request(r),()=>response);
   assert.equal((await call(origin+legacy,new Response('login',{headers:{'Content-Type':'text/html'}}))).status,502);
   assert.equal((await call(origin+legacy,new Response(null,{status:404}))).status,404);
+  assert.equal((await call(origin+legacy,new Response(null,{status:302,headers:{Location:'https://example.com/'}}))).status,502);
+  assert.equal((await archive(new Request(origin+legacy),()=>{throw Error('upstream offline')})).status,502);
   assert.equal((await call(origin+legacy,new Response(null,{status:304}))).status,304);
   assert.equal((await call('https://example.com'+legacy,null)).status,404);
   assert.equal((await archive(new Request(origin+legacy,{method:'PUT'}),()=>assert.fail())).status,405);

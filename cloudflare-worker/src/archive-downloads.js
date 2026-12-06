@@ -16,7 +16,13 @@ export async function archive(request, upstream = fetch) {
   const rev = url.searchParams.get('rev');
   const target = new URL(dest);
   if (rev && /^[\w.-]{1,80}$/.test(rev)) target.searchParams.set('rev',rev);
-  const res = await upstream(target, {method:request.method, headers, redirect:'error'});
+  let res;
+  try {
+    // Workers supports manual redirects; never follow an unexpected raw-file redirect.
+    res = await upstream(target, {method:request.method, headers, redirect:'manual'});
+  } catch {
+    return new Response(null,{status:502,headers:{'Cache-Control':'no-store'}});
+  }
   if (![200,206,304,416].includes(res.status)) return new Response(null,{status:res.status===404?404:502, headers:{'Cache-Control':'no-store'}});
   const out = new Headers({'X-KKY-Download':'archive-v1','X-Content-Type-Options':'nosniff','Cache-Control':'no-cache, no-transform'});
   for (const key of ['Content-Length','Content-Range','Accept-Ranges','ETag','Last-Modified']) {
