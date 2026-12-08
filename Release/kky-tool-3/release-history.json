@@ -1,5 +1,23 @@
 [
 {
+  "version": "3.1.40",
+  "payloadVersion": "3.1.40",
+  "recovery": false,
+  "revision": "link-manager-target-preview",
+  "releaseType": "version-release",
+  "publishedAt": "2026-12-08",
+  "title": "버전 3.1.40 · 링크 매니저: Excel 불러온 뒤 대상별 링크 미리보기",
+  "notes": [
+    "파일명이 같은 대상 RVT도 전체 경로로 구분합니다. 각 대상 아래에는 Excel에서 지정한 링크만 표시됩니다.",
+    "추가·변경·삭제 예정, 실행 제외, 입력 확인 상태를 구분합니다. Reload From은 기존 링크 경로와 교체할 경로를 함께 보여 줍니다.",
+    "수정이 필요하면 작업 목록에서 행별 설정으로 전환합니다. 미리보기의 그룹 정렬은 기존 실행 순서나 행별 설정을 바꾸지 않습니다."
+  ],
+  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.40.zip",
+  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.40.exe?rev=20261208-ac5d6c055743",
+  "sha256": "AC5D6C055743D6CE5E7D5991C77A75657D298AD382075D7841A8A8FF98E84967",
+  "updateZipSha256": "B57490792FA52741B953F905D663DF55000869444B6F58B006912C715E8FCD01"
+},
+{
   "version": "3.1.39",
   "payloadVersion": "3.1.39",
   "recovery": false,

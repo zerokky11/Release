@@ -1,12 +1,12 @@
 {
-  "version": "3.1.39",
-  "url": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.39.exe?rev=20261204-483c61165983",
-  "publishedAt": "2026-12-04",
-  "notes": "여러 RVT의 링크 작업을 수정할 때 이제 Excel의 링크 매니저 시트만 편집하면 됩니다. 다시 불러오면 대상과 링크 목록이 해당 행에 맞춰 갱신됩니다.",
-  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.39.exe?rev=20261204-483c61165983",
-  "sha256": "483C61165983EDC6D32E655CD501903E14404FA69C929FBD228A3AFCDDBAD440",
-  "updateZipSha256": "31C5159C6C5638D1D67D3EF45240E55FBC0F21C30ECA2B2780484B8B2E6B8668",
-  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.39.zip",
+  "version": "3.1.40",
+  "url": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.40.exe?rev=20261208-ac5d6c055743",
+  "publishedAt": "2026-12-08",
+  "notes": "여러 RVT용 Excel을 불러오면 대상 RVT별로 어떤 링크를 추가·변경·삭제할지 먼저 확인할 수 있습니다.",
+  "installerUrl": "https://update.zerokky.com/Release/kky-tool-3/official/KKY_Tool_Revit_3(2019,21,23,25,27)_v3.1.40.exe?rev=20261208-ac5d6c055743",
+  "sha256": "AC5D6C055743D6CE5E7D5991C77A75657D298AD382075D7841A8A8FF98E84967",
+  "updateZipSha256": "B57490792FA52741B953F905D663DF55000869444B6F58B006912C715E8FCD01",
+  "packageUrl": "https://update.zerokky.com/Release/kky-tool-3/packages/KKY_Tool_Revit_3.2019.21.23.25.27._v3.1.40.zip",
   "supportedRevit": [
     2019,
     2021,
@@ -16,7 +16,7 @@
   ],
   "channel": "3.x",
   "majorVersion": 3,
-  "payloadVersion": "3.1.39",
+  "payloadVersion": "3.1.40",
   "recovery": false,
-  "revision": "link-manager-workbook"
+  "revision": "link-manager-target-preview"
 }
